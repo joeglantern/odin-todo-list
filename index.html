@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+    <title>To-dos</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="page.js" type="module"></script>
+  </head>
+  <body>
+    <noscript><p class="no-script">This page needs JavaScript to keep your to-dos.</p></noscript>
+    <div class="page">
+      <header class="side">
+        <h1>To-dos</h1>
+        <nav class="lists" aria-label="Lists"><ul id="lists"></ul></nav>
+        <details class="new-list" id="new-list">
+          <summary>New list</summary>
+          <form method="post" novalidate>
+            <label for="list-name">List name</label>
+            <input id="list-name" name="name" type="text" maxlength="200" autocomplete="off" aria-describedby="name-error">
+            <button class="button" type="submit">Add</button>
+            <p class="error" id="name-error" hidden></p>
+          </form>
+        </details>
+      </header>
+
+      <main class="main">
+        <div class="top">
+          <h2 id="name">Everyday</h2>
+          <button class="button main-one" id="add" type="button">Add a to-do</button>
+        </div>
+        <div class="route">
+          <ul class="behind" id="finished" aria-label="Done" hidden></ul>
+          <div class="here">
+            <svg class="van" viewBox="0 0 72 80" aria-hidden="true">
+              <path d="M12 70h12v8H12zM48 70h12v8H48z" fill="#1f2a30"/>
+              <path d="M10 14q0-8 8-8h36q8 0 8 8v58H10z" fill="#ffffff" stroke="#1f2a30" stroke-width="3"/>
+              <path d="M15 16h42v24H15z" fill="#bfe0ea" stroke="#1f2a30" stroke-width="2.5"/>
+              <path d="M20 31h32v9H20z" fill="#1f2a30"/>
+              <path d="M24 35.5h24" stroke="#f6c62f" stroke-width="3"/>
+              <path d="M11.5 45h49v9h-49z" fill="#f6c62f"/>
+              <path d="M4 22h6v12H4zM62 22h6v12h-6z" fill="#1f2a30"/>
+              <circle cx="19" cy="62" r="4.5" fill="#f6c62f" stroke="#1f2a30" stroke-width="2"/>
+              <circle cx="53" cy="62" r="4.5" fill="#f6c62f" stroke="#1f2a30" stroke-width="2"/>
+              <path d="M28 60h16M28 65h16" stroke="#1f2a30" stroke-width="2.5"/>
+            </svg>
+            <button class="plain" id="show-finished" type="button" hidden>Show done</button>
+          </div>
+          <ol class="road" id="left" aria-label="Still to do" hidden></ol>
+          <p class="empty" id="empty" hidden></p>
+          <button class="plain" id="examples" type="button" hidden>Fill it with examples</button>
+        </div>
+        <div class="bar">
+          <p id="said" role="status"></p>
+          <button class="plain" id="undo" type="button" hidden>Undo</button>
+        </div>
+        <div class="foot">
+          <p>Saved in this browser only.</p>
+          <button class="plain" id="delete-list" type="button" hidden>Delete this list</button>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="edit" aria-labelledby="edit-title">
+      <h2 id="edit-title">Add a to-do</h2>
+      <form method="post" novalidate>
+        <div class="field">
+          <label for="title">What needs doing?</label>
+          <input id="title" name="title" type="text" maxlength="300" autocomplete="off" aria-describedby="title-error">
+          <p class="error" id="title-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="3" aria-describedby="notes-error"></textarea>
+          <p class="error" id="notes-error" hidden></p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="due">Due date</label>
+            <input id="due" name="due" type="date" aria-describedby="due-error">
+            <p class="error" id="due-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="high">High</option>
+              <option value="normal" selected>Normal</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="list">List</label>
+          <select id="list" name="listId"></select>
+        </div>
+        <div class="end">
+          <button class="button main-one" id="save" type="submit">Add it</button>
+          <button class="button" id="cancel" type="button">Cancel</button>
+          <button class="plain" id="delete" type="button">Delete</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

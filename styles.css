@@ -1,0 +1,560 @@
+:root {
+  --ink: #1f2a30;
+  --quiet: #55636b;
+  --edge: #74838b;
+  --side: #eef3ec;
+  --line: #0b6b4f;
+  --late: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #ffffff;
+  font: 400 1.0625rem/1.5 "Overpass", sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #1f5fbf;
+  outline-offset: 2px;
+}
+
+[data-line="1"] {
+  --line: #b23a1f;
+}
+
+[data-line="2"] {
+  --line: #6a3fa0;
+}
+
+[data-line="3"] {
+  --line: #1c6f8c;
+}
+
+[data-line="4"] {
+  --line: #8a5a00;
+}
+
+[data-line="5"] {
+  --line: #a3275f;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* The lists, each with its own line colour */
+.side {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 2rem 1rem;
+  background: var(--side);
+}
+
+h1 {
+  padding-inline: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.lists button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.75rem 0.625rem 2.25rem;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lists button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.75rem;
+  width: 0.5rem;
+  background: var(--line);
+}
+
+.lists button[aria-current] {
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.lists span {
+  overflow-wrap: anywhere;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.new-list {
+  padding-inline: 0.75rem;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-top: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.new-list form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.5rem;
+}
+
+.new-list label,
+.new-list .error {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.75rem 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.button {
+  min-height: 2.875rem;
+  padding: 0.625rem 1.125rem 0.5rem;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button.main-one {
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.plain {
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* The chosen list, drawn as a route */
+.main {
+  width: 100%;
+  max-width: 50rem;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.route {
+  --lane: 4.5rem;
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.road {
+  position: relative;
+}
+
+/* Each stage carries its own piece of line. The first reaches up to the van
+   and the last stops at its own circle. */
+.stop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--lane) / 2 - 0.3125rem);
+  width: 0.625rem;
+  background: var(--line);
+}
+
+.road .stop:first-child::before {
+  top: -2rem;
+}
+
+.road .stop:last-child::before {
+  bottom: 50%;
+}
+
+.here {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.here .plain {
+  color: var(--quiet);
+}
+
+.van {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--lane);
+  height: 5rem;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--lane) minmax(0, 1fr);
+  align-items: center;
+  min-height: 4.5rem;
+}
+
+/* The checkbox is the stage itself: bigger for high priority, smaller for low. */
+.tick {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 3rem;
+  height: 3rem;
+  cursor: pointer;
+}
+
+.tick input {
+  appearance: none;
+  width: 1.75rem;
+  min-height: 0;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  border: 0.3125rem solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.stop[data-priority="high"] .tick input {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-width: 0.5rem;
+}
+
+.stop[data-priority="low"] .tick input {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-width: 0.1875rem;
+}
+
+.tick input:checked {
+  background: var(--line) url("tick.svg") center / 1.125rem no-repeat;
+}
+
+.open {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem 0.5rem;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open strong,
+.open span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.open strong {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.stop[data-priority="high"] .open strong {
+  font-size: 1.4375rem;
+}
+
+.open .due {
+  color: var(--quiet);
+}
+
+.open .due.late {
+  color: var(--late);
+  font-weight: 700;
+}
+
+.open .notes {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--quiet);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+/* Finished stages are behind the van. */
+.behind .stop {
+  min-height: 3.25rem;
+}
+
+.behind .stop .tick input {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.behind .stop .open strong {
+  color: var(--quiet);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.empty {
+  padding-top: 1rem;
+}
+
+/* Stays in view, so the answer to a tap is never below the fold. */
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  background: #ffffff;
+  border-top: 1px solid var(--edge);
+}
+
+.bar:has(#said:empty) {
+  position: static;
+  border-color: transparent;
+}
+
+.bar p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+
+/* Add or change a to-do */
+dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  color: inherit;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+dialog::backdrop {
+  background: rgb(31 42 48 / 50%);
+}
+
+dialog h2 {
+  font-size: 1.5rem;
+}
+
+.field {
+  margin-top: 1rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0 1rem;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid var(--late);
+}
+
+.error {
+  margin-top: 0.25rem;
+  color: var(--late);
+  font-weight: 700;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.end .plain {
+  margin-left: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (hover: hover) {
+  .button:hover,
+  .open:hover {
+    background: var(--side);
+  }
+
+  .button.main-one:hover {
+    background: #3a4a52;
+  }
+
+  .lists button:not([aria-current]):hover {
+    background: #dfe8dc;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .side {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .lists {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .new-list[open] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  h1 {
+    padding-inline: 0.5rem;
+  }
+
+  .lists ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .lists button {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0;
+    height: 100%;
+    padding: 0.5rem 0.5rem 0.375rem 1.5rem;
+    line-height: 1.35;
+  }
+
+  .lists button::before {
+    left: 0.5rem;
+  }
+
+  .new-list {
+    padding-inline: 0.5rem;
+  }
+
+  .main {
+    padding-block: 1rem;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+  }
+
+  .route {
+    --lane: 3.75rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.no-script {
+  padding: 1rem;
+}
