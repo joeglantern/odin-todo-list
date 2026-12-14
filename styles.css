@@ -53,11 +53,11 @@ textarea {
 }
 
 [data-line="1"] {
-  --line: #b23a1f;
+  --line: #6a3fa0;
 }
 
 [data-line="2"] {
-  --line: #6a3fa0;
+  --line: #5f6f00;
 }
 
 [data-line="3"] {
@@ -69,7 +69,7 @@ textarea {
 }
 
 [data-line="5"] {
-  --line: #a3275f;
+  --line: #a82f9a;
 }
 
 .page {
