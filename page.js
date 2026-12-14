@@ -42,7 +42,8 @@ function makeListItem(list) {
   button.dataset.list = list.id;
   button.dataset.line = list.line;
   if (list === planner.current) button.setAttribute("aria-current", "true");
-  button.append(make("span", list.name), make("span", `${list.left.length} left`, "count"));
+  button.append(make("span", list.name));
+  if (list.todos.length) button.append(make("span", list.left.length ? `${list.left.length} left` : "All done", "count"));
   const item = make("li");
   item.append(button);
   return item;
@@ -89,12 +90,17 @@ function draw() {
   toggle.hidden = finished.length === 0;
   toggle.textContent = `${showFinished ? "Hide" : "Show"} ${finished.length} done`;
 
-  byId("empty").hidden = left.length > 0;
+  byId("add").hidden = left.length === 0;
+  byId("saved").hidden = left.length === 0;
+  byId("fresh").hidden = left.length > 0;
+  byId("kept").hidden = finished.length > 0;
   byId("empty").textContent = finished.length ? "All done here." : "Nothing on this list yet.";
   byId("examples").hidden = lists.length > 1 || lists[0].todos.length > 0;
   byId("delete-list").hidden = current === lists[0];
 }
 
+// With nothing left to do, the button sits on the road instead of at the top.
+const addButton = () => byId(planner.current.left.length ? "add" : "add-first");
 const moving = () => [...main.querySelectorAll(".van, .stop")];
 
 // Redraws, then slides the van and every stage from where they were.
@@ -130,7 +136,7 @@ function change(action, message, undoWith = null) {
 
 function focusStop(id, part) {
   const stop = main.querySelector(`.stop[data-id="${CSS.escape(id ?? "")}"]`);
-  (stop?.querySelector(part) ?? byId("add")).focus();
+  (stop?.querySelector(part) ?? addButton()).focus();
 }
 
 /* Lists */
@@ -173,7 +179,7 @@ listForm.addEventListener("submit", (event) => {
   change(() => planner.addList(name), `Added the list ${name}.`);
   listForm.reset();
   newList.open = false;
-  byId("add").focus();
+  addButton().focus();
 });
 
 byId("delete-list").addEventListener("click", () => {
@@ -217,7 +223,7 @@ byId("show-finished").addEventListener("click", () => {
 
 byId("examples").addEventListener("click", () => {
   change(() => addExamples(planner, today()), "Added a few examples. Change or delete them as you like.");
-  byId("add").focus();
+  addButton().focus();
 });
 
 undo.addEventListener("click", () => takeBack());
@@ -253,7 +259,7 @@ function openForm(todo = null) {
   dialog.showModal();
 }
 
-byId("add").addEventListener("click", () => openForm());
+for (const id of ["add", "add-first"]) byId(id).addEventListener("click", () => openForm());
 
 main.addEventListener("click", (event) => {
   const open = event.target.closest(".open");

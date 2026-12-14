@@ -52,15 +52,22 @@
             <button class="plain" id="show-finished" type="button" hidden>Show done</button>
           </div>
           <ol class="road" id="left" aria-label="Still to do" hidden></ol>
-          <p class="empty" id="empty" hidden></p>
-          <button class="plain" id="examples" type="button" hidden>Fill it with examples</button>
+          <div class="fresh" id="fresh" hidden>
+            <i></i><i></i><i></i><i></i>
+            <p class="empty" id="empty"></p>
+            <p class="kept" id="kept">What you add stays in this browser.</p>
+            <div class="begin">
+              <button class="button main-one" id="add-first" type="button">Add a to-do</button>
+              <button class="plain" id="examples" type="button" hidden>Fill it with examples</button>
+            </div>
+          </div>
         </div>
         <div class="bar">
           <p id="said" role="status"></p>
           <button class="plain" id="undo" type="button" hidden>Undo</button>
         </div>
         <div class="foot">
-          <p>Saved in this browser only.</p>
+          <p id="saved">Saved in this browser only.</p>
           <button class="plain" id="delete-list" type="button" hidden>Delete this list</button>
         </div>
       </main>
